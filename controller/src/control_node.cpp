@@ -470,6 +470,7 @@ private:
     Eigen::Matrix<double, 7, 1> velocity_goal =
         velocities.empty() ? Eigen::Matrix<double, 7, 1>::Zero()
                            : velocities[0];
+    interpolator_->StartNewTrajectory();
     interpolator_->Reset(control_time, q_current_, q_goal_, velocity_start,
                          velocity_goal, traj_rate_, durations[0]);
 

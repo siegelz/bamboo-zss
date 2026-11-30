@@ -351,6 +351,12 @@ private:
     double final_ee_position_error_m = 0.0;
     double final_ee_orientation_error_rad = 0.0;
 
+    // Start from where the arm is now. q_current_ is otherwise only updated
+    // inside a trajectory's control loop, so it is stale after the arm moves
+    // any other way (hand guiding, Desk, a trajectory that aborted early), and
+    // the first setpoint would jump to that old pose.
+    q_current_ = Eigen::VectorXd::Map(robot_->readOnce().q.data(), 7);
+
     // Initialize first waypoint
     q_goal_ = goals[0];
     Eigen::Matrix<double, 7, 1> velocity_start =
